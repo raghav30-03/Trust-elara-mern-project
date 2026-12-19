@@ -1,0 +1,10 @@
+# Never upload local secrets to Vercel deployments
+.env
+.env.*
+!.env.example
+
+# Local-only uploads (served from Cloudinary in production)
+uploads/
+
+# Local-only image migration scripts and snapshots
+scripts/
