@@ -15,6 +15,8 @@ Deployed on Vercel from the `main` branch of this repository (Root Directories:
 `backend`, `admin-frontend`, `customer-frontend`). Data lives in MongoDB Atlas and
 uploaded images are stored in Cloudinary.
 
+The email and password for admin login is rahul@gmail.com and password = 123456
+
 ## Tech Stack
 
 - **Backend:** Node.js, Express 5, MongoDB (Mongoose), JWT auth, bcrypt, Multer, Cloudinary
