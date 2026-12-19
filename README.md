@@ -2,6 +2,19 @@
 
 A MERN stack clone of the Trust Elara healthcare services website, built during an internship.
 
+## Live Deployment
+
+| Service | URL |
+| --- | --- |
+| Backend API | https://trust-elara-backend.vercel.app |
+| API health check | https://trust-elara-backend.vercel.app/api/health |
+| Admin dashboard | https://trust-elara-admin.vercel.app |
+| Customer storefront | https://trust-elara-customer.vercel.app |
+
+Deployed on Vercel from the `main` branch of this repository (Root Directories:
+`backend`, `admin-frontend`, `customer-frontend`). Data lives in MongoDB Atlas and
+uploaded images are stored in Cloudinary.
+
 ## Tech Stack
 
 - **Backend:** Node.js, Express 5, MongoDB (Mongoose), JWT auth, bcrypt, Multer, Cloudinary

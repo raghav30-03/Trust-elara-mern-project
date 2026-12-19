@@ -1,12 +1,52 @@
 # Deploying category-project to Vercel
 
+## Live deployment
+
+The project is live on Vercel and deploys automatically on every push to `main` of
+`https://github.com/raghav30-03/Trust-elara-mern-project`:
+
+| Service | Production URL | Vercel project | Root Directory |
+| --- | --- | --- | --- |
+| Backend API | https://trust-elara-backend.vercel.app | `trust-elara-backend` | `backend` |
+| Admin dashboard | https://trust-elara-admin.vercel.app | `trust-elara-admin` | `admin-frontend` |
+| Customer storefront | https://trust-elara-customer.vercel.app | `trust-elara-customer` | `customer-frontend` |
+
+Health check: https://trust-elara-backend.vercel.app/api/health
+
+Production data lives in **MongoDB Atlas** (all existing records and password hashes
+migrated) and the 12 referenced category/service images are stored in **Cloudinary**.
+Production environment variables are stored in Vercel (never in Git):
+
+- **Backend:** `MONGODB_URI` (Atlas), `JWT_SECRET`, `CLOUDINARY_CLOUD_NAME`,
+  `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`,
+  `CORS_ORIGINS=https://trust-elara-admin.vercel.app,https://trust-elara-customer.vercel.app`
+- **Admin + customer frontends:** `VITE_API_BASE_URL=https://trust-elara-backend.vercel.app/api`,
+  `VITE_ASSET_BASE_URL=https://trust-elara-backend.vercel.app`
+
+> **Note on `MONGODB_URI`:** The production value uses the direct Atlas shard-list
+> connection string (`mongodb://user:password@ac-...shard-00-00...:27017,.../authdb?ssl=true&authSource=admin&retryWrites=true&w=majority`)
+> because Node's `mongodb+srv` DNS lookup failed on this Windows machine. Both forms
+> connect to the same Atlas cluster.
+
+### Redeploying
+
+- **Automatic:** commit and push to `main` — all three Vercel projects rebuild.
+- **Env var changes:** after editing any Vercel environment variable, trigger a new
+  production deployment (frontends bake `VITE_*` vars in at build time).
+- `vercel.json` in each frontend rewrites all routes to `/index.html`, so refreshing
+  nested routes works.
+
+---
+
+## How this project is set up
+
 This project is deployed as **three Vercel projects** from one GitHub repository:
 
 | Vercel project | Root Directory | Framework | Purpose |
 | --- | --- | --- | --- |
-| `category-backend` | `backend` | Express (auto-detected) | REST API on Vercel Functions |
-| `category-admin` | `admin-frontend` | Vite | Admin dashboard |
-| `category-customer` | `customer-frontend` | Vite | Customer storefront |
+| `trust-elara-backend` | `backend` | Express (auto-detected) | REST API on Vercel Functions |
+| `trust-elara-admin` | `admin-frontend` | Vite | Admin dashboard |
+| `trust-elara-customer` | `customer-frontend` | Vite | Customer storefront |
 
 Data is stored in **MongoDB Atlas** and uploaded images are stored in **Cloudinary**.
 All three projects run on **Node.js 22.x**.
