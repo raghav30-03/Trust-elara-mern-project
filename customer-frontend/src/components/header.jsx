@@ -84,7 +84,7 @@ const Header = () => {
                             <div className="row">
                                 <div className="col-6">
                                     <div className="offerLine">
-                                        <p> End this year strong! <span> Get 25% SITEWIDE with code NEWME</span></p>
+                                        <p> End this year strong! <span> Get 25% OFF SITEWIDE with code NEWME</span></p>
                                     </div>
                                 </div>
                                 <div className="col-6">
